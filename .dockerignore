@@ -1,0 +1,14 @@
+.venv/
+.git/
+.github/
+__pycache__/
+*.pyc
+.pytest_cache/
+.langgraph_api/
+.devflow/
+saidas/
+.env
+.DS_Store
+uv.lock
+Makefile
+*.ipynb

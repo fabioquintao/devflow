@@ -1,0 +1,15 @@
+{
+  "id": "ISSUE-1042",
+  "projeto": "loja-aurora",
+  "autor": "marina.souza",
+  "criada_em": "2026-08-14",
+  "labels": ["checkout", "pricing", "cliente-impactado"],
+  "titulo": "Cupom de desconto é aplicado duas vezes quando o cliente volta para a etapa de pagamento",
+  "descricao": "Clientes relataram que o valor final do pedido fica menor do que deveria. Reproduzimos assim: adicionar dois itens ao carrinho, avançar até a etapa de PAGAMENTO, aplicar o cupom PRIMEIRA10, voltar para a etapa de ENDERECO e avançar de novo para PAGAMENTO. Na segunda passagem o desconto de 10% aparece somado duas vezes no resumo e o total cobrado sai 20% menor. O suporte já registrou 37 pedidos afetados nas últimas 48 horas. Nos logs aparece uma segunda chamada de POST /pricing/quote sem cabeçalho de idempotência logo após o evento cart.state_changed.",
+  "criterios_aceite": [
+    "Aplicar o mesmo código de cupom mais de uma vez na mesma cotação não deve alterar o total além do primeiro desconto",
+    "Voltar e avançar entre as etapas ENDERECO e PAGAMENTO deve manter o total do pedido estável",
+    "Deve existir teste automatizado que reproduza o cenário do defeito e falhe antes da correção",
+    "A correção deve poder ser desligada sem novo deploy"
+  ]
+}

@@ -1,0 +1,32 @@
+# Dois modos de uso da mesma imagem.
+#
+#   docker compose run --rm devflow analisar data/issues/ISSUE-1042.json --simulado
+#   docker compose up studio        -> LangGraph Studio em http://127.0.0.1:2024
+#
+# O volume `estado` e o que faz a pausa humana sobreviver: sem ele, o checkpoint
+# morre junto com o container e nao ha o que retomar.
+
+services:
+  devflow:
+    build: .
+    image: devflow:local
+    env_file: [.env]
+    volumes:
+      - estado:/estado
+      - ./saidas:/saidas
+    # entrypoint = devflow; o comando vem do `docker compose run`
+
+  studio:
+    build: .
+    image: devflow:local
+    env_file: [.env]
+    environment:
+      DEVFLOW_SIMULADO: "1"       # apague para usar o Claude de verdade
+    volumes:
+      - estado:/estado
+      - ./saidas:/saidas
+    ports: ["2024:2024"]
+    entrypoint: ["langgraph", "dev", "--host", "0.0.0.0", "--port", "2024", "--no-browser"]
+
+volumes:
+  estado:

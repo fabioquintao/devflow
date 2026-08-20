@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.devflow/
+saidas/
+.uv/
+.pytest_cache/
+.langgraph_api/
