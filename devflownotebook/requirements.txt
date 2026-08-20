@@ -1,0 +1,9 @@
+# Agente DevFlow - laboratorio em notebook
+# Requer Python >= 3.10 (langgraph nao suporta 3.9)
+langgraph>=1.0
+langchain-anthropic>=1.0      # LLM: triagem, plano e revisao
+langchain-openai>=0.2         # embeddings: vetorizacao da base de conhecimento
+numpy>=1.26                   # similaridade de cosseno
+pydantic>=2.7
+python-dotenv>=1.0
+ipykernel>=6.29
